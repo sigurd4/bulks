@@ -9,8 +9,7 @@ use crate::{Bulk, CollectionAdapter, CollectionStrategy, DoubleEndedBulk, FromBu
 
 pub(crate) const trait Collection<T, L: Nearest + ?Sized> = [const] IntoBulk<Item = T, IntoBulk: [const] DoubleEndedBulk<Item = T, /* MinLength: Length<Intersect<L> = L>, */ MaxLength = L>>
     + [const] FromBulk<L::NearestStrategy<T>>
-    //+ for<'a> ~const AsBulk<'a>
-    //+ for<'a> ~const AsBulkMut<'a>
+    //+ for<'a> ~const AsBulkMut<'a, Elem = T>
     + [const] AsSlice<Elem = T>
     + [const] AsRef<[T]>
     + [const] AsMut<[T]>

@@ -5,7 +5,7 @@ use crate::{Bulk, Pinned};
 pub const trait AsBulk<'a>: 'a
 {
     type Elem: 'a;
-    type AsBulk: Bulk<Item = &'a Self::Elem> + 'a;
+    type AsBulk: ~const Bulk<Item = &'a Self::Elem> + 'a;
 
     /// Creates a bulk from a reference.
     ///
@@ -34,9 +34,9 @@ pub const trait AsBulk<'a>: 'a
         }
     }
 }
-pub const trait AsBulkMut<'a>: AsBulk<'a>
+pub const trait AsBulkMut<'a>: ~const AsBulk<'a>
 {
-    type AsBulkMut: Bulk<Item = &'a mut Self::Elem> + 'a;
+    type AsBulkMut: ~const Bulk<Item = &'a mut Self::Elem> + 'a;
 
     /// Creates a bulk from a mutable reference.
     ///
