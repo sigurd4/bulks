@@ -21,5 +21,4 @@ array_trait = {version = "1.1.28", default-features = false, features = ["length
 ndarray = {version = "0.17.2", optional = true, default-features = false}
 
 [dev-dependencies]
-tokio-test = "0.4.6"
-tokio = { version = "1.2.0", features = ["rt-multi-thread", "sync", "time", "test-util"] }
+tokio = { version = "1.55.1", features = ["rt-multi-thread", "sync", "time", "test-util"] }
