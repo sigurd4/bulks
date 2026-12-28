@@ -43,7 +43,6 @@
 #![feature(associated_type_defaults)]
 #![feature(const_eval_select)]
 #![feature(const_array)]
-#![cfg_attr(feature = "alloc", feature(allocator_api))]
 #![feature(specialization)]
 #![feature(generic_const_exprs)]
 #![allow(clippy::map_clone)] // Temporary, because Option::cloned is not const and clippy doesn't get that
