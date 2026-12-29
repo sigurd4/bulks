@@ -11,7 +11,6 @@ use crate::{Bulk, DoubleEndedBulk, IntoBulk, IntoContained, IntoContainedBy, Spl
 /// # Examples
 ///
 /// ```
-/// # #![feature(generic_const_exprs)]
 /// use bulks::*;
 ///
 /// let xs = [1, 2, 3];

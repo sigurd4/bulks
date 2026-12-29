@@ -137,6 +137,7 @@ mod test
                     println!("{n}");
                     panic!("Tasks will be cancelled before this point.");
 
+                    #[allow(unreachable_code)]
                     Ok(())
                 })
                 .await;

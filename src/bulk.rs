@@ -2080,7 +2080,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// # Examples
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let a = [0, 1, 2, 3, 4, 5];
@@ -2116,7 +2115,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// Basic usage:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let s1 = b"abc";
@@ -2137,7 +2135,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// [`IntoBulk`], and so can be passed to [`chain()`](Bulk::chain) directly:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let a1 = [1, 2, 3];
@@ -2169,7 +2166,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// Basic usage:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let s1 = b"abc".into_bulk().copied();
@@ -2188,7 +2184,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// [`IntoBulk`], and so can be passed to [`zip()`](Bulk::zip) directly:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let a1 = [1, 2, 3];
@@ -2225,7 +2220,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// It can be more readable to use [`bulks::zip`](crate::zip):
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let a = [1, 2, 3];
@@ -2244,7 +2238,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// compared to:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// # use bulks::*;
     /// #
     /// # let a = [1, 2, 3];
@@ -2280,7 +2273,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// Basic usage:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// use core::ops::Add;
@@ -2320,7 +2312,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// Basic usage:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let mut a: [_; _] = [0, 1, 2].into_bulk().intersperse(100).collect();
@@ -2330,7 +2321,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     ///
     /// `intersperse` can be very useful to join a bulk's items using a common element:
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let words = ["Hello", "World", "!"];
@@ -2365,7 +2355,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// Basic usage:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// #[derive(PartialEq, Debug)]
@@ -2380,7 +2369,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// [`intersperse_with`](Bulk::intersperse_with) can be used in situations where the separator needs
     /// to be computed:
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let src = ["Hello", "to", "all", "people", "!!"].bulk().copied();
@@ -2551,7 +2539,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// # Examples
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let a = [1, 2, 3];
@@ -2586,7 +2573,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// Basic usage:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let a = [1, 2, 3];
@@ -2608,7 +2594,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// [`take`](Bulk::take) will limit itself to the size of the underlying bulk/iterator:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let v = [1, 2];
@@ -2642,7 +2627,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// # Examples
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let words = [b"alpha", b"beta ", b"gamma"];
@@ -2676,7 +2660,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// Basic usage:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let data = [[1, 2, 3], [4, 5, 6]];
@@ -2687,7 +2670,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// Mapping and then flattening:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let words = [b"alpha", b"beta ", b"gamma"];
@@ -2703,7 +2685,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// in this case since it conveys intent more clearly:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let words = [b"alpha", b"beta ", b"gamma"];
@@ -2717,7 +2698,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// Flattening only removes one level of nesting at a time:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let d3 = [[[1, 2], [3, 4]], [[5, 6], [7, 8]]];
@@ -2753,7 +2733,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// arguments `&['a', 'b']`, `&['b', 'c']` and `&['c', 'd']` respectively.
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let strings: [_; _] = b"abcd".bulk()
@@ -2786,7 +2765,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// Building the sums of neighboring numbers.
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let w: [_; _] = [1, 3, 8, 1].bulk()
@@ -2800,7 +2778,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// just copy the array and get a bulk of the windows.
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let w: [[_; _]; _] = b"ferris".bulk()
@@ -2817,7 +2794,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// For the simple case, rather use [`Bulk::is_sorted`].
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let w: [_; _] = [0.5, 1.0, 3.5, 3.0, 8.5, 8.5, f32::NAN].bulk()
@@ -3140,7 +3116,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// doesn't implement [`FromBulk`].
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// use core::ops::ControlFlow::{Break, Continue};
@@ -3345,7 +3320,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// doesn't implement [`FromBulk`].
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use core::ops::ControlFlow::{Break, Continue};
     ///
     /// use bulks::*;
@@ -3386,8 +3360,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// The resuling bulk will have an exact length given by `n`.
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
-    ///
     /// use bulks::*;
     ///
     /// let u = [1, 3, 3, 7];
@@ -3410,8 +3382,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// The resuling bulk will have an exact length given by `n`.
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
-    ///
     /// use bulks::*;
     ///
     /// let u = [1, 3, 3, 7];
@@ -3591,7 +3561,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// Basic usage:
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let bulk = b"lorem".bulk()
@@ -3630,7 +3599,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// # Example
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let a = b"leftright";
@@ -3659,7 +3627,6 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     /// # Example
     ///
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     ///
     /// let a = b"leftright";

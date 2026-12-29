@@ -14,7 +14,6 @@ where
     /// # Example
     /// 
     /// ```
-    /// # #![feature(generic_const_exprs)]
     /// use bulks::*;
     /// 
     /// let a = b"leftright";

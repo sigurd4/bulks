@@ -12,7 +12,6 @@ use crate::{Bulk, BulkLength, DoubleEndedBulk, IntoBulk, IntoContained, SplitBul
 /// # Examples
 ///
 /// ```
-/// # #![feature(generic_const_exprs)]
 /// use bulks::*;
 ///
 /// let a1 = [1, 2, 3];
@@ -51,7 +50,6 @@ where
 /// # Examples
 ///
 /// ```
-/// # #![feature(generic_const_exprs)]
 /// use bulks::*;
 ///
 /// let a = [1, 2, 3];

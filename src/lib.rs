@@ -44,7 +44,8 @@
 #![feature(const_eval_select)]
 #![feature(const_array)]
 #![feature(specialization)]
-#![feature(generic_const_exprs)]
+#![feature(gca_min_const_items)]
+#![feature(gca_const_items)]
 #![allow(clippy::map_clone)] // Temporary, because Option::cloned is not const and clippy doesn't get that
 #![feature(const_control_flow)]
 #![feature(const_slice_make_iter)]
@@ -80,7 +81,7 @@
 //!
 //! Their constrained nature means fewer operations are possible, but the guarantees it gives makes it possible to use them with arrays while still retaining the array's
 //! length. Operations that preserves the length of the data like [`map`](Bulk::map), [`zip`](Bulk::zip), [`enumerate`](Bulk::enumerate), [`rev`](Bulk::rev) and
-//! [`inspect`](Bulk::inspect) are allowed. By enabling the [`generic_const_exprs`](https://github.com/rust-lang/rust/issues/76560)-feature, some other length-modifying operations are also allowed such as [`flat_map`](Bulk::flat_map), [`flatten`](Bulk::flatten), [`intersperse`](Bulk::intersperse), [`array_chunks`](Bulk::array_chunks) and [`map_windows`](Bulk::map_windows)
+//! [`inspect`](Bulk::inspect) are allowed. Some other length-modifying operations are also allowed such as [`flat_map`](Bulk::flat_map), [`flatten`](Bulk::flatten), [`intersperse`](Bulk::intersperse), [`array_chunks`](Bulk::array_chunks) and [`map_windows`](Bulk::map_windows)
 //! since these modify the bulk's length in a predetermined way.
 //! Of course, wholly consuming operations like [`fold`](Bulk::fold), [`try_fold`](Bulk::try_fold), [`reduce`](Bulk::reduce), [`try_reduce`](Bulk::reduce),
 //! [`collect`](Bulk::collect) and [`try_collect`](Bulk::try_collect) are fully supported. There's also [`collect_array`](Bulk::collect_array) and

@@ -24,7 +24,6 @@ use crate::{Bulk, DoubleEndedBulk, RepeatNWith, SplitBulk, util::YieldOnce};
 /// For non-`Copy` types,
 ///
 /// ```
-/// # #![feature(generic_const_exprs)]
 /// use bulks::*;
 ///
 /// let v: Vec<i32> = Vec::with_capacity(123);

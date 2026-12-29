@@ -1,4 +1,4 @@
-use core::{marker::Destruct, mem::MaybeUninit, ops::Try};
+use core::{gca, marker::Destruct, mem::MaybeUninit, ops::Try};
 
 use array_trait::{
     length::{self, LengthValue},
@@ -173,19 +173,16 @@ macro_rules! impl_bulk {
             }
         }
         const impl<$($a,)? T, const N: usize, const M: usize> SplitBulk<[(); M]> for array::$bulk<$($a,)? T, N>
-        where
-            [(); N.saturating_sub(M)]:,
-            [(); N.min(M)]:
         {
-            type Left = array::$bulk<$($a,)? T, {N.min(M)}>;
-            type Right = array::$bulk<$($a,)? T, {N.saturating_sub(M)}>;
+            type Left = array::$bulk<$($a,)? T, gca!(length::MIN::<N, M>)>;
+            type Right = array::$bulk<$($a,)? T, gca!(length::SATURATING_SUB::<N, M>)>;
 
             #[track_caller]
             fn split_at(bulk: Self, _n: [(); M]) -> (Self::Left, Self::Right)
             where
                 Self: Sized
             {
-                let (left, right) = util::$split(bulk.array);
+                let (left, right) = util::$split::<T, N, M>(bulk.array);
                 (
                     array::$bulk {
                         array: left
@@ -198,6 +195,7 @@ macro_rules! impl_bulk {
         }
     };
 }
+
 impl_bulk!(
     impl IntoBulk<T, const N: usize>; for T; in [T; N]; mut
     {

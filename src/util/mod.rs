@@ -1,7 +1,10 @@
 use core::{
+    gca,
     mem::{ManuallyDrop, MaybeUninit},
     ops::ControlFlow
 };
+
+use array_trait::length;
 
 moddef::moddef!(
     flat(pub) mod {
@@ -17,17 +20,29 @@ moddef::moddef!(
     }
 );
 
-pub(crate) const fn split_array_ref<T, const N: usize, const M: usize>(array: &[T; N]) -> (&[T; N.min(M)], &[T; N.saturating_sub(M)])
+pub(crate) const fn split_array_ref<T, const N: usize, const M: usize>(array: &[T; N]) -> (&[T; gca!(length::MIN::<N, M>)], &[T; gca!(length::SATURATING_SUB::<N, M>)])
 {
     let ptr = array.as_ptr();
-    unsafe { (ptr.cast::<[_; _]>().as_ref_unchecked(), ptr.add(N.min(M)).cast::<[_; _]>().as_ref_unchecked()) }
+    unsafe {
+        (
+            ptr.cast::<[_; _]>().as_ref_unchecked(),
+            ptr.add(length::MIN::<N, M>).cast::<[_; _]>().as_ref_unchecked()
+        )
+    }
 }
-pub(crate) const fn split_array_mut<T, const N: usize, const M: usize>(array: &mut [T; N]) -> (&mut [T; N.min(M)], &mut [T; N.saturating_sub(M)])
+pub(crate) const fn split_array_mut<T, const N: usize, const M: usize>(
+    array: &mut [T; N]
+) -> (&mut [T; gca!(length::MIN::<N, M>)], &mut [T; gca!(length::SATURATING_SUB::<N, M>)])
 {
     let ptr = array.as_mut_ptr();
-    unsafe { (ptr.cast::<[_; _]>().as_mut_unchecked(), ptr.add(N.min(M)).cast::<[_; _]>().as_mut_unchecked()) }
+    unsafe {
+        (
+            ptr.cast::<[_; _]>().as_mut_unchecked(),
+            ptr.add(length::MIN::<N, M>).cast::<[_; _]>().as_mut_unchecked()
+        )
+    }
 }
-pub(crate) const fn split_array<T, const N: usize, const M: usize>(array: [T; N]) -> ([T; N.min(M)], [T; N.saturating_sub(M)])
+pub(crate) const fn split_array<T, const N: usize, const M: usize>(array: [T; N]) -> ([T; gca!(length::MIN::<N, M>)], [T; gca!(length::SATURATING_SUB::<N, M>)])
 {
     #[repr(C)]
     struct Pair<L, R>
@@ -162,4 +177,3 @@ pub(crate) macro try_collect_array_with(|$pusher:ident| $try_for_each:expr; for 
     core::mem::forget(guard);
     unsafe { MaybeUninit::assume_init(array) }
 }}
-
