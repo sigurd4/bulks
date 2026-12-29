@@ -1,5 +1,14 @@
+#[cfg(feature = "async")]
+use core::future::Ready;
 use core::{
-    borrow::BorrowMut, cmp::Ordering, error::Error, fmt::Display, future::Ready, iter::Step, marker::Destruct, ops::{Add, ControlFlow, Deref, FromResidual, Mul, Residual, Try}, pin::Pin
+    borrow::BorrowMut,
+    cmp::Ordering,
+    error::Error,
+    fmt::Display,
+    iter::Step,
+    marker::Destruct,
+    ops::{Add, ControlFlow, Deref, FromResidual, Mul, Residual, Try},
+    pin::Pin
 };
 
 use array_trait::length::{self, Length, LengthValue, Value};
@@ -12,7 +21,8 @@ use crate::{
 
 #[cfg(feature = "async")]
 use crate::{
-    AllAsync, AnyAsync, CollectArrayAsync, CollectAsync, FindMapAsync, ForEachAsync, PositionAsync, ReduceAsync, TryCollectArrayAsync, TryCollectAsync, TryForEachAsync, TryReduceAsync, util::BufferableBulk
+    AllAsync, AnyAsync, CollectArrayAsync, CollectAsync, FindMapAsync, ForEachAsync, PositionAsync, ReduceAsync, TryCollectArrayAsync, TryCollectAsync, TryForEachAsync,
+    TryReduceAsync, util::BufferableBulk
 };
 
 pub type BulkLength<B> = <<B as Bulk>::MinLength as Length>::Intersect<<B as Bulk>::MaxLength>;
@@ -3192,7 +3202,9 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     #[allow(clippy::type_complexity)]
     #[cfg(feature = "async")]
     #[rustc_non_const_trait_method]
-    fn try_collect_nearest_async(self) -> TryCollectAsync<Self, <BulkLength<Self> as Nearest>::TryNearestAsyncFrom<Self>, <BulkLength<Self> as Nearest>::TryNearestAsyncStrategyFrom<Self>>
+    fn try_collect_nearest_async(
+        self
+    ) -> TryCollectAsync<Self, <BulkLength<Self> as Nearest>::TryNearestAsyncFrom<Self>, <BulkLength<Self> as Nearest>::TryNearestAsyncStrategyFrom<Self>>
     where
         Self: BufferableBulk + Sized,
         BulkLength<Self>: Nearest,

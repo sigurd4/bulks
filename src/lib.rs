@@ -486,6 +486,7 @@ mod tests
     #[test]
     fn gpa()
     {
+        #[allow(dead_code)]
         #[repr(u8)]
         enum Grade
         {
@@ -502,7 +503,7 @@ mod tests
             (7.5, Grade::A), // Applied Mathematics
             (7.5, Grade::D), // Reliability and Robustness in Sensor Systems
             (2.5, Grade::B), // Sensor Innovation Project
-            (7.5, Grade::A), // Signal Processing for Sensor Systems
+            (7.5, Grade::A)  // Signal Processing for Sensor Systems
         ];
         const GRADES_UNI_BACHELOR: [(u8, Grade); 23] = [
             (5, Grade::C),  // Ingeniørrollen
@@ -527,7 +528,7 @@ mod tests
             (10, Grade::C), // Instrumentering og styring
             (20, Grade::B), // Bacheloroppgave - Automatisk gir-system for Lone Wolf ATV
             (10, Grade::C), // Elektronikkonstruksjon
-            (10, Grade::A), // Programmering 2 - objektorientering
+            (10, Grade::A)  // Programmering 2 - objektorientering
         ];
         const GRADES_VGS: [u8; 23] = [
             5, // Engelsk

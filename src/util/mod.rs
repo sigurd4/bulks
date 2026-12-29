@@ -12,7 +12,7 @@ moddef::moddef!(
         buffer,
         guard,
         infinite_iterator,
-        maybe_done,
+        maybe_done for cfg(feature = "async"),
         mutator,
         stepper,
         take_one,
