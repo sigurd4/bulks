@@ -5,7 +5,7 @@ use crate::{Bulk, Pinned};
 pub const trait AsBulk<'a>: 'a
 {
     type Elem: 'a;
-    type AsBulk: ~const Bulk<Item = &'a Self::Elem> + 'a;
+    type AsBulk: [const] Bulk<Item = &'a Self::Elem> + 'a;
 
     /// Creates a bulk from a reference.
     ///
@@ -26,17 +26,12 @@ pub const trait AsBulk<'a>: 'a
 
     fn bulk_pin(self: Pin<&'a Self>) -> Pinned<Self::AsBulk>
     {
-        unsafe {
-            Pinned::new_unchecked(
-                Pin::into_inner_unchecked(self)
-                    .bulk()
-            )
-        }
+        unsafe { Pinned::new_unchecked(Pin::into_inner_unchecked(self).bulk()) }
     }
 }
-pub const trait AsBulkMut<'a>: ~const AsBulk<'a>
+pub const trait AsBulkMut<'a>: [const] AsBulk<'a>
 {
-    type AsBulkMut: ~const Bulk<Item = &'a mut Self::Elem> + 'a;
+    type AsBulkMut: [const] Bulk<Item = &'a mut Self::Elem> + 'a;
 
     /// Creates a bulk from a mutable reference.
     ///
@@ -59,12 +54,7 @@ pub const trait AsBulkMut<'a>: ~const AsBulk<'a>
 
     fn bulk_pin_mut(self: Pin<&'a mut Self>) -> Pinned<Self::AsBulkMut>
     {
-        unsafe {
-            Pinned::new_unchecked(
-                Pin::into_inner_unchecked(self)
-                    .bulk_mut()
-            )
-        }
+        unsafe { Pinned::new_unchecked(Pin::into_inner_unchecked(self).bulk_mut()) }
     }
 }
 
