@@ -32,6 +32,7 @@ moddef::moddef!(
         resize_with,
         resize,
         rev,
+        rev_buffered,
         skip,
         step_by,
         take,

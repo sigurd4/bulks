@@ -1,5 +1,6 @@
 #![cfg_attr(not(test), no_std)]
 #![allow(internal_features)]
+#![feature(const_result_unwrap_unchecked)]
 #![feature(core_intrinsics)]
 #![feature(rustc_attrs)]
 #![feature(extend_one)]

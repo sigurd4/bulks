@@ -194,6 +194,70 @@ pub const trait Nearest: Length<Elem = ()>
         B: [const] Bulk<MinLength: Length<Intersect<B::MaxLength> = Self>, Item: Future<Output: [const] Try<Output: [const] Destruct>>>;
 }
 
+/*#[cfg(feature = "alloc")]
+impl<L> Nearest for L
+where
+    L: Length<Elem = ()> + ?Sized
+{
+    default type Nearest<T> = <[()] as Nearest>::Nearest<T>;
+    default type NearestAsync<T>
+        = <[()] as Nearest>::NearestAsync<T>
+    where
+        T: Future;
+    default type NearestAsyncFrom<B>
+        = <[()] as Nearest>::NearestAsyncFrom<B>
+    where
+        B: Bulk<MinLength: Length<Intersect<B::MaxLength> = Self>, Item: Future>;
+    default type NearestAsyncStrategy<T>
+        = <[()] as Nearest>::NearestAsyncStrategy<T>
+    where
+        T: Future;
+    default type NearestAsyncStrategyFrom<B>
+        = <[()] as Nearest>::NearestAsyncStrategyFrom<B>
+    where
+        B: Bulk<MinLength: Length<Intersect<B::MaxLength> = Self>, Item: Future>;
+    default type NearestFrom<B>
+        = <[()] as Nearest>::NearestFrom<B>
+    where
+        B: Bulk<MinLength: Length<Intersect<B::MaxLength> = Self>>;
+    default type NearestStrategy<T> = <[()] as Nearest>::NearestStrategy<T>;
+    default type NearestStrategyFrom<B>
+        = <[()] as Nearest>::NearestStrategyFrom<B>
+    where
+        B: Bulk<MinLength: Length<Intersect<B::MaxLength> = Self>>;
+    default type TryNearest<T>
+        = <[()] as Nearest>::TryNearest<T>
+    where
+        T: Try;
+    default type TryNearestAsync<T>
+        = <[()] as Nearest>::TryNearestAsync<T>
+    where
+        T: Future<Output: Try>;
+    default type TryNearestAsyncFrom<B>
+        = <[()] as Nearest>::TryNearestAsyncFrom<B>
+    where
+        B: Bulk<MinLength: Length<Intersect<B::MaxLength> = Self>, Item: Future<Output: Try>>;
+    default type TryNearestAsyncStrategy<T>
+        = <[()] as Nearest>::TryNearestAsyncStrategy<T>
+    where
+        T: Future<Output: Try>;
+    default type TryNearestAsyncStrategyFrom<B>
+        = <[()] as Nearest>::TryNearestAsyncStrategyFrom<B>
+    where
+        B: Bulk<MinLength: Length<Intersect<B::MaxLength> = Self>, Item: Future<Output: Try>>;
+    default type TryNearestFrom<B>
+        = <[()] as Nearest>::TryNearestFrom<B>
+    where
+        B: Bulk<MinLength: Length<Intersect<B::MaxLength> = Self>, Item: Try>;
+    default type TryNearestStrategy<T>
+        = <[()] as Nearest>::TryNearestStrategy<T>
+    where
+        T: Try;
+    default type TryNearestStrategyFrom<B>
+        = <[()] as Nearest>::TryNearestStrategyFrom<B>
+    where
+        B: Bulk<MinLength: Length<Intersect<B::MaxLength> = Self>, Item: Try>;
+}*/
 #[cfg(feature = "alloc")]
 impl Nearest for [()]
 {

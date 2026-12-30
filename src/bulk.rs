@@ -15,8 +15,8 @@ use array_trait::length::{self, Length, LengthValue, Value};
 
 use crate::{
     ArrayChunks, Chain, Cloned, CollectionAdapter, CollectionStrategy, Copied, DoubleEndedBulk, Enumerate, EnumerateFrom, FlatMap, Flatten, FromBulk, Inspect,
-    Intersperse, IntersperseWith, IntoBulk, IntoContained, IntoContainedBy, Map, MapWindows, Merge, Mutate, Nearest, Pinned, Resize, ResizeWith, Rev, Skip, SplitBulk,
-    StaticBulk, StepBy, Take, TryCollectionStrategy, Unpinned, Zip, util
+    Intersperse, IntersperseWith, IntoBulk, IntoContained, IntoContainedBy, Map, MapWindows, Merge, Mutate, Nearest, Pinned, Resize, ResizeWith, Rev, RevBuffered, Skip,
+    SplitBulk, StaticBulk, StepBy, Take, TryCollectionStrategy, Unpinned, Zip, util
 };
 
 #[cfg(feature = "async")]
@@ -3419,6 +3419,8 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
     ///
     /// Similar to [`Iterator::rev`].
     ///
+    /// The bulk must implement [`DoubleEndedBulk`].
+    ///
     /// # Examples
     ///
     /// ```
@@ -3439,6 +3441,18 @@ pub const trait Bulk: [const] IntoBulk<IntoBulk = Self>
         Self: DoubleEndedBulk
     {
         Rev::new(self)
+    }
+
+    /// Reverses a bulk's direction, using a buffer if necessary.
+    ///
+    /// If the bulk implements [`DoubleEndedBulk`], this will be equivalent to calling
+    /// [`.rev()`](Bulk::rev).
+    fn rev_buffered(self) -> RevBuffered<Self>
+    where
+        Self: Sized,
+        BulkLength<Self>: Nearest
+    {
+        RevBuffered::new(self)
     }
 
     /// Creates a bulk which copies all of its elements.
